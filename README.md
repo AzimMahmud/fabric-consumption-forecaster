@@ -6,7 +6,7 @@ Manufacturing Using Machine Learning* (Institute of Information Technology, Jaha
 University): a **linear regression that predicts the ratio of actual fabric consumption to
 the bill-of-materials (BOM) estimate**.
 
-**Live app:** *add the Streamlit Community Cloud address here after deploying.*
+**Live app:** <https://fabforecaster.streamlit.app/>
 
 ![One order](docs/one_order.png)
 
