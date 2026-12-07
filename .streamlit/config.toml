@@ -1,0 +1,19 @@
+# Settings for the Streamlit version of the Fabric Consumption Forecaster. They also apply on
+# Streamlit Community Cloud. The local launchers add --server.address 127.0.0.1, so on this
+# computer the app listens only to this computer.
+[server]
+port = 8501
+maxUploadSize = 10         # MB, as in the Gradio app
+headless = true            # no first-run email prompt and no browser opened by Streamlit;
+                           # open the address it prints yourself
+
+[browser]
+gatherUsageStats = false   # the app makes no internet connections
+
+[theme]
+base = "light"             # the page styles are tuned for the light theme
+primaryColor = "#385d9e"   # denim, as in the Gradio app
+baseFontSize = 14         # a little smaller than the default 16, for a compact page
+
+[client]
+toolbarMode = "viewer"      # hide the developer menu and the Deploy button

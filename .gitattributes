@@ -1,0 +1,7 @@
+# Windows launcher keeps Windows line endings; model files are binary
+*.bat       text eol=crlf
+*.sh        text eol=lf
+*.joblib    binary
+*.keras     binary
+*.woff2     binary
+*.png       binary

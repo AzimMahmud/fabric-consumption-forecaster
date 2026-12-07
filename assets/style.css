@@ -1,0 +1,188 @@
+/* Fabric Consumption Forecaster - page styles.
+
+   Colours carry one meaning each, everywhere in the app:
+     denim         the method the app used for the order
+     thread orange the conventional BOM (what factories buy today)
+     aqua          the recalibrated BOM, in the file charts
+     tape yellow   the tape measure the 90% range is laid on
+   Dark-mode values are chosen separately, not inverted (body.dark is set by Gradio). */
+
+:root {
+  --ff-denim: #385d9e;
+  --ff-denim-ink: #2f4d83;
+  --ff-thread: #eb6834;
+  --ff-aqua: #1baf7a;
+  --ff-chalk: #bcc4cf;
+  --ff-tape: #f2c230;
+  --ff-tape-ink: #2b2410;
+  --ff-ink: #1e2633;
+  --ff-ink-2: #5d6676;
+  --ff-grid: #e3e7ed;
+  --ff-rule: #d8dde5;
+  --ff-surface: #ffffff;
+  --ff-note: #fdf3d8;
+  --ff-note-edge: #e0b52a;
+  --ff-error: #fbe7e4;
+  --ff-error-edge: #d03b3b;
+  --ff-ok: #0ca30c;
+  --ff-cond: "Fira Sans Condensed", "Fira Sans", "Bahnschrift", "Arial Narrow", sans-serif;
+}
+body.dark {
+  --ff-denim: #5f8fdc;
+  --ff-denim-ink: #a3c0f0;
+  --ff-thread: #d95926;
+  --ff-aqua: #199e70;
+  --ff-chalk: #4b5567;
+  --ff-tape: #e3b62c;
+  --ff-tape-ink: #231c07;
+  --ff-ink: #e6eaf0;
+  --ff-ink-2: #9ca6b5;
+  --ff-grid: #2c3748;
+  --ff-rule: #334155;
+  --ff-surface: #1e293b;
+  --ff-note: #3a3113;
+  --ff-note-edge: #c99a1c;
+  --ff-error: #3d1f1d;
+  --ff-error-edge: #e06a6a;
+}
+
+.gradio-container { max-width: 1240px !important; margin: 0 auto !important; }
+.ff-num, .ff-buy-num, .ff-table td.n, .ff-table th.n { font-variant-numeric: tabular-nums; }
+
+/* ---- header ---------------------------------------------------------------------------- */
+.ff-header { display: flex; align-items: center; gap: 16px; padding: 6px 2px 14px;
+  border-bottom: 1px solid var(--ff-rule); margin-bottom: 4px; }
+.ff-mark { width: 46px; height: 46px; flex: none; }
+.ff-header h1 { font-family: var(--ff-cond); font-weight: 600; font-size: 1.7rem;
+  letter-spacing: -0.01em; line-height: 1.1; margin: 0; color: var(--ff-ink); }
+.ff-header p { margin: 3px 0 0; color: var(--ff-ink-2); font-size: 0.98rem; }
+.ff-status { margin-left: auto; text-align: right; font-size: 0.85rem; color: var(--ff-ink-2);
+  line-height: 1.35; }
+.ff-status b { color: var(--ff-ink); font-weight: 500; }
+.ff-status .ok { display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--ff-ok); margin-right: 6px; vertical-align: 1px; }
+@media (max-width: 700px) { .ff-status { display: none; } .ff-header h1 { font-size: 1.4rem; } }
+
+/* ---- form section headings ------------------------------------------------------------- */
+.ff-form h3 { font-family: var(--ff-cond); font-weight: 600; font-size: 1.05rem;
+  color: var(--ff-ink); margin: 6px 0 -2px; }
+
+/* ---- the answer ------------------------------------------------------------------------ */
+.ff-result { color: var(--ff-ink); padding: 4px 4px 0; }
+.ff-lead { margin: 0; font-size: 1rem; color: var(--ff-ink-2); }
+.ff-buy { display: flex; align-items: baseline; gap: 10px; margin: 2px 0 2px; }
+.ff-buy-num { font-family: var(--ff-cond); font-weight: 600; font-size: 3.6rem; line-height: 1;
+  color: var(--ff-denim-ink); letter-spacing: -0.02em; }
+.ff-buy-unit { font-family: var(--ff-cond); font-weight: 500; font-size: 1.35rem; color: var(--ff-ink-2); }
+.ff-sub { margin: 4px 0 6px; max-width: 64ch; line-height: 1.5; }
+.ff-sub b { font-weight: 600; }
+.ff-why, .ff-compare { margin: 10px 0 0; max-width: 70ch; line-height: 1.5; }
+.ff-why b, .ff-compare b { font-weight: 600; }
+.ff-compare .gain { color: var(--ff-denim-ink); font-weight: 600; }
+.ff-note { margin: 12px 0 0; padding: 9px 12px; border-left: 3px solid var(--ff-note-edge);
+  background: var(--ff-note); border-radius: 0 6px 6px 0; max-width: 72ch; line-height: 1.45; }
+.ff-error { margin: 6px 0 0; padding: 12px 14px; border-left: 3px solid var(--ff-error-edge);
+  background: var(--ff-error); border-radius: 0 6px 6px 0; line-height: 1.5; color: var(--ff-ink); }
+.ff-error b { display: block; margin-bottom: 2px; }
+.ff-empty { padding: 28px 8px; color: var(--ff-ink-2); line-height: 1.6; max-width: 60ch; }
+.ff-empty b { color: var(--ff-ink); font-weight: 600; }
+
+/* ---- charts ---------------------------------------------------------------------------- */
+.ff-svg { width: 100%; height: auto; display: block; overflow: visible; }
+.ff-scatter { max-width: 560px; }
+.ff-svg text { font-family: var(--ff-cond); fill: var(--ff-ink); font-size: 13.5px; }
+.ff-tape { margin: 8px 0 2px; max-width: 760px; }
+.ff-tape-strip { fill: var(--ff-tape); }
+.ff-tape-tick { stroke: var(--ff-tape-ink); stroke-width: 1; opacity: 0.7; }
+.ff-tape-tick.major { stroke-width: 1.4; opacity: 0.95; }
+.ff-svg .ff-tape-num { fill: var(--ff-tape-ink); font-size: 13px; font-weight: 500; }
+.ff-svg .ff-tape-unit { font-weight: 600; }
+.ff-c-model { --c: var(--ff-denim); }
+.ff-c-recal { --c: var(--ff-aqua); }
+.ff-c-conv  { --c: var(--ff-thread); }
+.ff-c-other { --c: var(--ff-chalk); }
+.ff-pin-head, .ff-swatch, .ff-bar, .ff-dot { fill: var(--c); }
+.ff-pin-line { stroke: var(--c); stroke-width: 2.5; }
+.ff-leader { stroke: var(--ff-ink-2); stroke-width: 1; }
+.ff-svg .ff-pin-label { fill: var(--ff-ink-2); font-size: 13px; }
+.ff-svg .ff-pin-value { font-size: 15px; font-weight: 600; }
+.ff-bracket { fill: none; stroke: var(--c); stroke-width: 3; stroke-linejoin: round; }
+.ff-buy-dot { fill: var(--c); stroke: var(--ff-surface); stroke-width: 2; }
+.ff-svg .ff-range-num { font-size: 14px; }
+.ff-svg .ff-range-num.strong { font-weight: 600; }
+.ff-svg .ff-range-cap { fill: var(--ff-ink-2); font-size: 13px; }
+
+.ff-grid { stroke: var(--ff-grid); stroke-width: 1; }
+.ff-grid.zero { stroke: var(--ff-ink-2); }
+.ff-svg .ff-axis { fill: var(--ff-ink-2); font-size: 12.5px; }
+.ff-svg .ff-axis-title { fill: var(--ff-ink-2); font-size: 12.5px; }
+.ff-svg .ff-legend { font-size: 13.5px; fill: var(--ff-ink); }
+.ff-svg .ff-chart-title { font-size: 13px; font-weight: 600; }
+.ff-whisker { fill: none; stroke: var(--ff-ink); stroke-width: 1.5; opacity: 0.8; }
+.ff-row-hit { fill: transparent; }
+.ff-row:hover .ff-row-hit { fill: var(--ff-grid); opacity: 0.55; }
+.ff-svg .ff-row-name { font-size: 14px; }
+.ff-row.used .ff-row-name { font-weight: 600; }
+.ff-svg .ff-row-sub { fill: var(--ff-ink-2); font-size: 12px; }
+.ff-svg .ff-row-value { font-size: 13.5px; font-weight: 500; }
+.ff-dot { stroke: var(--ff-surface); stroke-width: 2; }
+.ff-dot:hover { stroke: var(--ff-ink); }
+.ff-ref { stroke: var(--ff-ink-2); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.ff-zero { stroke: var(--ff-ink-2); stroke-width: 1.2; }
+.ff-svg .ff-ref-label { fill: var(--ff-ink-2); font-size: 11.5px; }
+
+/* ---- tables from Gradio: same type as the rest of the page ----------------------------- */
+.ff-df table, .ff-df th, .ff-df td, .ff-df span, .ff-df input, .ff-df button {
+  font-family: "Fira Sans", "Segoe UI", system-ui, sans-serif !important;
+  font-variant-numeric: tabular-nums; }
+
+/* ---- file summary ---------------------------------------------------------------------- */
+.ff-figures { display: flex; flex-wrap: wrap; gap: 6px 34px; margin: 12px 0 4px; }
+.ff-figures div { min-width: 120px; }
+.ff-figures .v { font-family: var(--ff-cond); font-weight: 600; font-size: 1.5rem; line-height: 1.15; }
+.ff-figures .l { color: var(--ff-ink-2); font-size: 0.88rem; }
+
+/* ---- accuracy tables ------------------------------------------------------------------- */
+.ff-section { color: var(--ff-ink); max-width: 980px; }
+.ff-section h2 { font-family: var(--ff-cond); font-weight: 600; font-size: 1.3rem; margin: 18px 0 4px; }
+.ff-section p { max-width: 75ch; line-height: 1.55; margin: 4px 0 8px; }
+.ff-table { border-collapse: collapse; width: 100%; margin: 6px 0 4px; font-size: 0.95rem; }
+.ff-section table.ff-table, .ff-section table.ff-table th, .ff-section table.ff-table td {
+  border: none !important; }
+.ff-table th, .ff-table td { padding: 7px 10px; text-align: left;
+  border-bottom: 1px solid var(--ff-rule) !important; }
+.ff-table thead th { border-bottom: 1.5px solid var(--ff-ink-2) !important; }
+.ff-table th { font-weight: 600; color: var(--ff-ink-2); font-size: 0.86rem; }
+.ff-table td.n, .ff-table th.n { text-align: right; }
+.ff-table tr.hl td { background: color-mix(in srgb, var(--ff-denim) 10%, transparent); }
+.ff-table tr.hl td:first-child { box-shadow: inset 3px 0 0 var(--ff-denim); font-weight: 600; }
+.ff-table td.pick { background: color-mix(in srgb, var(--ff-denim) 16%, transparent); font-weight: 600; }
+.ff-small { color: var(--ff-ink-2); font-size: 0.86rem; }
+.ff-kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 18px; margin: 6px 0; }
+.ff-kv dt { color: var(--ff-ink-2); }
+.ff-kv dd { margin: 0; }
+
+.ff-footer { margin-top: 18px; padding-top: 10px; border-top: 1px solid var(--ff-rule);
+  color: var(--ff-ink-2); font-size: 0.85rem; line-height: 1.5; }
+
+/* ---- fitting any screen width ------------------------------------------------------------ */
+/* Charts and tables keep a readable size and scroll sideways inside their own box; with
+   inline-size containment they can never make the page wider than the window. */
+.ff-scroll { overflow-x: auto; contain: inline-size; }
+.ff-scroll > .ff-tape { min-width: 520px; }
+.ff-scroll > .ff-bars { min-width: 560px; }
+.ff-scroll > .ff-scatter { min-width: 320px; }
+.ff-df { contain: inline-size; }
+.ff-hint { color: var(--ff-ink-2); font-size: 0.85rem; margin: -4px 2px 0; }
+@media (max-width: 760px) {
+  .gradio-container { padding-left: 8px !important; padding-right: 8px !important; }
+  .tab-container { flex-wrap: wrap !important; height: auto !important; }
+  .gradio-container .row > .column, .ff-charts > * { flex: 1 1 100% !important; }
+}
+@media (max-width: 560px) {   /* on a phone, say that the wider charts and tables scroll */
+  .ff-scroll:not(.ff-nohint)::after { content: "\2194  swipe to see more"; display: block;
+    position: sticky; left: 0; width: max-content; padding: 2px 0 4px;
+    font-size: 0.75rem; color: var(--ff-ink-2); }
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

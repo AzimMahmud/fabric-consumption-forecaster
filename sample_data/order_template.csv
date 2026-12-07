@@ -1,0 +1,4 @@
+order_id,order_quantity,garment_type,fabric_type,fabric_width_cm,pattern_complexity,marker_efficiency,defect_rate,operator_experience,season
+PO-1001,1200,Shirt,Cotton,149.86,Medium,82.5,3.0,6,Summer
+PO-1002,350,T-Shirt,Polyester,160.02,Simple,86.0,1.5,12,Spring
+PO-1003,4200,Jacket,Denim,139.70,Complex,74.0,6.5,3,Winter
