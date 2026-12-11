@@ -95,7 +95,16 @@ header[data-testid="stHeader"] { display: none; }
 [data-baseweb="tab-panel"] { padding-top: 0.5rem; }
 [data-testid="stExpander"] summary { padding-top: 0.3rem; padding-bottom: 0.3rem; }
 [data-testid="stExpanderDetails"] { padding-top: 0.2rem; padding-bottom: 0.4rem; }
-.stButton button, .stDownloadButton button { min-height: 2rem; padding: 0.15rem 0.7rem; }
+/* one height for every button and input box, so that controls side by side line up */
+:root { --ff-control-h: 40px; }
+.stButton button, .stDownloadButton button, [data-testid="stFileUploaderDropzone"] button {
+  min-height: var(--ff-control-h); padding: 0.2rem 0.9rem; }
+[data-testid="stNumberInputContainer"], [data-testid="stTextInputRootElement"],
+[data-baseweb="select"] > div, .stSelectbox div:has(> input), .stSelectbox div:has(> div > input) {
+  min-height: var(--ff-control-h); height: var(--ff-control-h); }
+.stSelectbox input { height: 100%; }
+[data-testid="stNumberInputContainer"] input, [data-testid="stTextInputRootElement"] input {
+  height: 100%; }
 .ff-header { padding: 0 2px 6px; margin-bottom: 0; gap: 12px; }
 .ff-mark { width: 36px; height: 36px; }
 .ff-header h1 { font-size: 1.4rem; padding: 0; }
@@ -442,7 +451,7 @@ def saved_orders_tab() -> None:
     edited = st.data_editor(
         shown, key=key, hide_index=True, num_rows="delete", width="stretch",
         height=min(440, 40 + 35 * len(shown)), column_order=list(SAVED_COLUMNS),
-        column_config=SAVED_COLUMNS,
+        column_config=SAVED_COLUMNS, placeholder="",   # an empty cell, not "None"
         disabled=[c for c in shown.columns if c not in saved.EDITABLE])
     edits = st.session_state.get(key) or {}
     pending = bool(edits.get("edited_rows") or edits.get("deleted_rows"))
