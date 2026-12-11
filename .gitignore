@@ -9,3 +9,5 @@ __pycache__/
 .idea/
 .DS_Store
 Thumbs.db
+# orders saved by the app (real order data; never commit)
+saved_orders/

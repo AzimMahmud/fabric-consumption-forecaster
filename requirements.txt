@@ -1,5 +1,5 @@
-# The same versions as ../fabric-forecast-app/requirements.txt (the models were saved with
-# them), without gradio and with streamlit. Needs Python 3.12 or 3.13.
+# The versions of ../fabric-forecast-notebook/requirements.txt that the app needs (the models
+# were saved with them), plus streamlit. Needs Python 3.12 or 3.13.
 streamlit==1.68.0
 numpy==2.5.5
 pandas==3.1.1

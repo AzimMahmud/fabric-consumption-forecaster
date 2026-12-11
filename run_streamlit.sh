@@ -2,7 +2,7 @@
 # Starts the Streamlit version of the Fabric Consumption Forecaster, using uv
 # (https://docs.astral.sh/uv/). The first run builds a private Python 3.12 environment in
 # .venv; uv fetches Python 3.12 by itself if the computer does not have it.
-# It needs the Gradio app's folder, ../fabric-forecast-app, for the model and its files.
+# The model and its files are in models/, inside this folder.
 cd "$(dirname "$0")" || exit 1
 
 if ! command -v uv >/dev/null 2>&1; then

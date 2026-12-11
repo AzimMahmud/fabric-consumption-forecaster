@@ -1,8 +1,7 @@
 """Words, tables and charts for the Streamlit version of the Fabric Consumption Forecaster.
 
-The functions below are copied unchanged from ../fabric-forecast-app/interface.py (the
-Gradio app described in the thesis), without the Gradio parts, so both apps phrase every
-answer the same way. All forecasting is done by forecaster.Forecaster.
+The functions below were taken unchanged from interface.py of the earlier Gradio version
+of this app, without the Gradio parts, so both versions phrase every answer the same way. All forecasting is done by forecaster.Forecaster.
 """
 from __future__ import annotations
 

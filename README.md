@@ -25,6 +25,8 @@ For one order it gives:
   regression on yards, and their ensemble), for comparison only.
 
 It also forecasts a whole CSV file of orders, and shows how accurate each method was.
+Orders can be saved with their forecast, so that the fabric they actually used can be added
+later, to check the model on real orders and to refit it.
 
 ![File of orders](docs/file_of_orders.png)
 
@@ -44,12 +46,19 @@ On the new orders, the actual use fell inside the 90% range for 90.9% of the ord
 
 ## Use it
 
-- **One order:** fill in the order; the answer updates as soon as an input changes. Four
+- **One order:** fill in the order, then choose **Forecast this order**. Four
   examples from the thesis are buttons under the form.
 - **File of orders:** upload a CSV file with one order per row, or choose *Use the sample
   file* (25 test orders whose actual consumption is known). *Download the template* gives
   the columns: `order_quantity`, `garment_type`, `fabric_type`, `fabric_width_cm`,
   `pattern_complexity`, `marker_efficiency`, `defect_rate`, `operator_experience`, `season`.
+  An uploaded file can be saved with **Save these orders**.
+- **Saved orders:** after a forecast, **Save this order** keeps the order, its order number
+  and its forecast. Once the order has been cut, enter the fabric it actually used under
+  *Actual use (yd)* and choose **Save changes**; an order saved by mistake can be deleted.
+  *Download orders with actual use* gives a CSV file with the columns of the training data:
+  upload it on **File of orders** to check the model on real orders, and keep it to refit
+  the model later. The app itself never refits the model.
 - **Accuracy** and **How to use it** explain the figures and every input.
 
 ## Run it on your computer
@@ -64,7 +73,13 @@ The first start creates a Python 3.12 environment in `.venv` and installs the pa
 this way, the app listens only on your computer and sends no usage statistics.
 
 Or, in any Python 3.12 environment: `pip install -r requirements.txt`, then
-`streamlit run streamlit_app.py`.
+`streamlit run streamlit_app.py --server.address 127.0.0.1`. Without the last option,
+Streamlit listens on every network address, and anyone who can reach your computer could
+see and save orders.
+
+Saved orders are kept in `saved_orders/saved_orders.csv` in this folder (or in the file
+named by the `FF_SAVED_ORDERS` environment variable). The folder is in `.gitignore`, so real
+order data is never committed.
 
 ## Deploy it on Streamlit Community Cloud
 
@@ -74,16 +89,22 @@ Or, in any Python 3.12 environment: `pip install -r requirements.txt`, then
 3. Under **Advanced settings**, choose **Python 3.12**.
 4. Choose **Deploy**. The first build installs TensorFlow and takes several minutes.
 
+On Community Cloud, every visitor sees the same saved orders, and the file is deleted
+whenever the app restarts. Keep real orders in a copy that runs on your own computer, or
+download the file after each session.
+
 ## Check it
 
 ```
 .venv/bin/python tests/test_streamlit_app.py
 ```
 
-The checks run the app in Streamlit's test harness and confirm the numbers of the thesis:
+The 14 checks run the app in Streamlit's test harness and confirm the numbers of the thesis:
 8,600 yd to buy for the 5,000-shirt example (expected use 8,384 yd, conventional BOM
 11,883 yd), 278 yd for 300 T-shirts, 46,747 yd for 50,000 T-shirts, and Table 4.14 on the
-sample file.
+sample file. They also check that an order is forecast only on request, and that saving,
+completing and deleting saved orders works. They save into a temporary file, never into
+`saved_orders/`.
 
 ## How it stays correct
 
@@ -101,6 +122,7 @@ sample file.
 |---|---|
 | `streamlit_app.py` | The pages |
 | `views.py` | Words, tables and charts |
+| `saved_orders.py` | Saves orders and their forecasts to a CSV file, and the actual use added later |
 | `forecaster.py` | The forecasting engine: loads and checks the model, validates orders, makes the forecast and its range |
 | `charts.py` | The tape measure and the charts, drawn as SVG |
 | `models/` | The selected model, its input encoder, `model_card.json` (BOM constants, 90% ranges, accuracy figures) and checksums; `models/comparison/` holds the comparison models |
@@ -109,11 +131,13 @@ sample file.
 | `.streamlit/config.toml` | Theme, upload limit, no usage statistics |
 | `run_streamlit.sh`, `run_streamlit.bat` | Start the app with uv |
 | `tests/test_streamlit_app.py` | The checks |
+| `saved_orders/` | Created when the first order is saved; not in git |
 
-The thesis also has a Gradio version of this app. The model files, `forecaster.py`,
+This app began as a port of an earlier Gradio version. The model files, `forecaster.py`,
 `charts.py`, `assets/` and `sample_data/` here are copies of that version's files. When the
-Gradio app's folder sits next to this one, the tests check that the copies are still
-identical.
+Gradio app's folder (`../fabric-forecast-app`) sits next to this one, the tests also check that
+the copies are still identical; without it, that check is skipped. This folder needs nothing
+outside itself.
 
 ## Limits
 
